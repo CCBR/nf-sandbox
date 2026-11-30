@@ -27,4 +27,4 @@ jobs:
           github-token: ${{ github.token }}
           version-tag: ${{ inputs.version-tag }}
           ccbr-actions-version: 98220d51d2ae8f1186d310a5accaca8337704831
-          draft-branch: pr271-e2e-success-20261130
+          draft-branch: pr271-e2e-failure-20261130

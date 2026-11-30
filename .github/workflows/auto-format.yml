@@ -19,6 +19,11 @@ jobs:
     runs-on: ubuntu-latest
 
     steps:
+      - name: Deliberate failure for PR 271
+        run: |
+          echo "Intentional formatter failure for the PR 271 sandbox test." >&2
+          exit 1
+
       - name: Generate a token
         id: generate-token
         uses: actions/create-github-app-token@v3
