@@ -1,0 +1,16 @@
+name: auto-format (temporary PR 271 registration)
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  placeholder:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Require a test branch
+        run: |
+          echo "This placeholder must only be dispatched from a PR 271 test branch." >&2
+          exit 1
