@@ -1,4 +1,4 @@
-## nf-sandbox development version
+## nf-sandbox 0.3.1-pr271-e2e-failure.20261130
 
 test optional citation feature in release actions
 
