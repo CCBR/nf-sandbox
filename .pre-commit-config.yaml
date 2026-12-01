@@ -3,4 +3,4 @@ repos:
     rev: v6.0.0
     hooks:
       - id: trailing-whitespace
-        files: ^pr271-e2e-format-fixture\.txt$
+        files: ^v095-e2e-format-fixture\.txt$
