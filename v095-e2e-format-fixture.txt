@@ -1,1 +1,1 @@
-v0.9.5 sandbox formatter fixture   
+v0.9.5 sandbox formatter fixture
