@@ -1,4 +1,4 @@
-name: draft-release
+name: draft-release (v0.9.5 end-to-end test)
 
 on:
   workflow_dispatch:
@@ -11,22 +11,30 @@ on:
         required: false
         type: string
         default: ""
+
 permissions:
   contents: write
+  pull-requests: write
+  actions: write
+
+concurrency:
+  group: draft-release-${{ github.repository }}-release-draft
+  cancel-in-progress: false
+
 jobs:
   draft-release:
     runs-on: ubuntu-latest
+    # optional: run in the ccbr_actions image (built for each release tag) to skip
+    # installing python/R/ccbr_actions -- omit `container` to install them via pip instead.
+    # do NOT set `container` if this repo is an R package (i.e. has a DESCRIPTION file):
+    # setup-r-dependencies installs both cffr and your package's own DESCRIPTION
+    # dependencies, but the container only has cffr preinstalled.
+    container: nciccbr/ccbr_actions:v0.9.5
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         with:
           fetch-depth: 0 # required to include tags
-      - uses: CCBR/actions/draft-release@optional-citation
+      - uses: CCBR/actions/draft-release@v0.9.5
         with:
           github-token: ${{ github.token }}
           version-tag: ${{ github.event.inputs.version-tag }}
-          ccbr-actions-version: optional-citation
-          draft-branch: release-draft
-          version-filepath: VERSION
-          changelog-filepath: CHANGELOG.md
-          citation-filepath: ''
-          dev-header: "development version"

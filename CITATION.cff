@@ -1,0 +1,7 @@
+cff-version: 1.2.0
+message: "This citation is only for a temporary workflow test."
+title: "CCBR actions v0.9.5 sandbox test"
+authors:
+  - family-names: Test
+    given-names: Workflow
+version: 0.3.0
