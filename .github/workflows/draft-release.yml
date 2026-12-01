@@ -18,7 +18,7 @@ permissions:
   actions: write
 
 concurrency:
-  group: draft-release-${{ github.repository }}-release-draft
+  group: draft-release-${{ github.repository }}-v095-e2e-failure-20261201
   cancel-in-progress: false
 
 jobs:
@@ -29,7 +29,6 @@ jobs:
     # do NOT set `container` if this repo is an R package (i.e. has a DESCRIPTION file):
     # setup-r-dependencies installs both cffr and your package's own DESCRIPTION
     # dependencies, but the container only has cffr preinstalled.
-    container: nciccbr/ccbr_actions:v0.9.5
     steps:
       - uses: actions/checkout@v7
         with:
@@ -38,3 +37,5 @@ jobs:
         with:
           github-token: ${{ github.token }}
           version-tag: ${{ github.event.inputs.version-tag }}
+          ccbr-actions-version: v0.9.5
+          draft-branch: v095-e2e-failure-20261201
