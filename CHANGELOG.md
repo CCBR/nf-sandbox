@@ -1,4 +1,4 @@
-## nf-sandbox development version
+## nf-sandbox 0.3.2-v095-e2e-fail.20261201
 
 test optional citation feature in release actions
 
